@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Sultan, cybersecurity student</title>
+  <meta name="description" content="Sultan, cybersecurity student. Projects, skills and a small hidden challenge, drawn as Thuraya, the Pleiades.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/crimson-pro-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to the work</a>
+
+  <header class="hero">
+    <div class="intro">
+      <h1 class="name"><span data-bind="name">Sultan</span></h1>
+      <p class="name-ar" lang="ar" dir="rtl" data-bind="nameArabic">سلطان</p>
+      <p class="tagline" data-bind="tagline">Cybersecurity student.</p>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="explore">Explore the chart</button>
+        <a class="btn" href="#work">Read the plain version</a>
+      </div>
+      <p class="howto" id="howto">Each star is a project. <span class="howto-keys">Use the arrow keys to move between them, Enter to open one, and S to run a scan.</span><span class="howto-touch">Tap one to open it, or run a scan to look for the one that isn't there.</span></p>
+    </div>
+
+    <figure class="chart" aria-labelledby="chart-caption">
+      <svg id="sky" viewBox="0 0 800 560" role="group" aria-label="A star chart of my projects"></svg>
+      <div class="tip" id="tip" role="status" aria-live="polite" hidden></div>
+      <figcaption id="chart-caption" class="chart-bar">
+        <span id="progress">Loading the chart</span>
+        <button class="btn btn-quiet" type="button" id="scan" aria-keyshortcuts="S">Run a scan</button>
+      </figcaption>
+    </figure>
+  </header>
+
+  <main>
+    <section id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Work</h2>
+      <p class="lead" data-bind="about0"></p>
+      <ol class="projects" id="projects"></ol>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">What I work with</h2>
+      <p class="lead">The languages in my public repositories, measured by how much code is in each.</p>
+      <div class="spectrum" id="spectrum" role="img"></div>
+      <ul class="spectrum-key" id="spectrum-key"></ul>
+      <div class="skill-groups" id="skill-groups"></div>
+    </section>
+
+    <section id="activity" aria-labelledby="activity-title">
+      <h2 id="activity-title">A year of nights</h2>
+      <p class="lead" id="activity-summary">One dot for every day of the last year. The brighter the dot, the more I pushed to GitHub that day.</p>
+      <div class="year-wrap"><svg id="year" role="img" aria-labelledby="activity-summary"></svg></div>
+    </section>
+
+    <section id="lost" aria-labelledby="lost-title">
+      <h2 id="lost-title">The lost star</h2>
+      <p>Most people can count six stars in Thuraya. The old stories say there used to be seven. There's a seventh on this chart too, and a scan will show you where it sits. The flag itself is hidden on <a href="https://github.com/fuwho" data-bind-href="github">my GitHub profile</a>, split between the source of the README and the source of its header image.</p>
+      <p class="aside" data-bind="about1"></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-links" id="links"></p>
+    <p class="foot-note">Built by hand and refreshed every day from my GitHub. No trackers, no third-party scripts, and a strict content security policy. <span id="updated"></span></p>
+  </footer>
+
+  <dialog id="dossier" aria-labelledby="d-title">
+    <form method="dialog" class="d-close-form"><button class="d-close" aria-label="Close">Close</button></form>
+    <h3 id="d-title"></h3>
+    <p class="d-ar" lang="ar" dir="rtl" id="d-ar"></p>
+    <p class="d-tagline" id="d-tagline"></p>
+    <ul class="d-notes" id="d-notes"></ul>
+    <dl class="d-meta" id="d-meta"></dl>
+    <p class="d-links" id="d-links"></p>
+  </dialog>
+
+  <noscript><p class="noscript">The chart needs JavaScript. Everything else is on <a href="https://github.com/fuwho">GitHub</a>.</p></noscript>
+</body>
+</html>
