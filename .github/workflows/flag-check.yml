@@ -62,6 +62,7 @@ jobs:
           git add README.md
           if ! git diff --cached --quiet; then
             git commit -m "Add a solver to the lost star"
+            git pull --rebase
             git push
           fi
 

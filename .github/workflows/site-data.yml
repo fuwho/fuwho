@@ -1,0 +1,50 @@
+name: site data
+
+# Rebuilds docs/data/profile.json (the website) and the project list in
+# README.md from your public repositories and profile.config.json.
+# Runs every day, whenever the config or the script changes, and on demand.
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - profile.config.json
+      - scripts/build-site-data.mjs
+      - .github/workflows/site-data.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build site data and README project list
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/build-site-data.mjs
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/profile.json README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh site data"
+            git pull --rebase
+            git push
+          fi
