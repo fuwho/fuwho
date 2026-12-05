@@ -17,8 +17,6 @@ There's an interactive version of this page at **[fuwho.github.io/fuwho](https:/
 **[Thuraya](https://github.com/fuwho/thuraya)** (ثُرَيّا): A financial-intelligence dashboard that turns markets, currencies and regulation into board-ready insight. [Live demo](https://thuraya-omega.vercel.app).
 
 **Sikkah** (سكّة): Saudi computing careers drawn as a metro map: 8 lines, 44 skills as stations, and a hand-checked course at every stop. Repository coming soon.
-
-**[CS330 Matrix Parallelism](https://github.com/fuwho/CS330-Matrix-Parallelism)**: Matrix computation split across threads in C, for an operating systems course.
 <!-- projects:end -->
 
 ### The lost star
