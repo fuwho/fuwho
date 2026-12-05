@@ -7,15 +7,19 @@ I'm working through INE's Penetration Testing Student path toward the eJPT. Most
 
 ### What I've built
 
-**[ZeroPort](https://github.com/fuwho/zeroport)**, a private network with no listening port on the internet, so there is nothing to scan or flood. Access expires on its own, FROST threshold signatures mean no single administrator can betray it, and every connection is tied to a cryptographic identity. The crypto is written against Node's standard library, with no dependencies. There's a [live explainer](https://zeroport.vercel.app) if you'd rather see it than read it.
+There's an interactive version of this page at **[fuwho.github.io/fuwho](https://fuwho.github.io/fuwho/)**, where each project is a star on a chart you can explore with the keyboard. The list below and the site both update themselves every day from my repositories.
 
-**Raqib** (رقيب, "the watcher"), a web vulnerability scanner. It maps each finding to the OWASP Top 10:2025, scores it with CVSS v4.0 and writes out the exact fix. It refuses to run without an authorisation check, stays on one domain and rate-limits itself, because a scanner that can be pointed anywhere is a liability. Repository coming soon.
+<!-- projects:start -->
+**[ZeroPort](https://github.com/fuwho/zeroport)**: A private network with no listening port on the internet, so there is nothing to scan or flood. [Live explainer](https://zeroport.vercel.app).
 
-**[Thuraya](https://github.com/fuwho/thuraya)** (ثُرَيّا), a financial-intelligence dashboard in React, Vite and Tailwind, in English and Arabic with full right-to-left layout. [Live demo](https://thuraya-omega.vercel.app).
+**Raqib** (رقيب): A web vulnerability scanner that maps each finding to the OWASP Top 10:2025, scores it with CVSS v4.0 and writes out the exact fix. Repository coming soon.
 
-**Sikkah** (سكّة), Saudi computing careers drawn as a metro map: 8 lines, 44 skills as stations, and a hand-checked course at every stop. Node, Express and MySQL, with 92 tests. Repository coming soon.
+**[Thuraya](https://github.com/fuwho/thuraya)** (ثُرَيّا): A financial-intelligence dashboard that turns markets, currencies and regulation into board-ready insight. [Live demo](https://thuraya-omega.vercel.app).
 
-**[CS330 Matrix Parallelism](https://github.com/fuwho/CS330-Matrix-Parallelism)**, matrix computation split across threads in C, for an operating systems course.
+**Sikkah** (سكّة): Saudi computing careers drawn as a metro map: 8 lines, 44 skills as stations, and a hand-checked course at every stop. Repository coming soon.
+
+**[CS330 Matrix Parallelism](https://github.com/fuwho/CS330-Matrix-Parallelism)**: Matrix computation split across threads in C, for an operating systems course.
+<!-- projects:end -->
 
 ### The lost star
 
