@@ -517,8 +517,9 @@ function renderFooter() {
   for (const [k, label] of Object.entries(names)) {
     let href = p.links?.[k];
     if (!href) continue;
-    if (k === "email" && !href.startsWith("mailto:")) href = `mailto:${href}`;
-    links.append(el("a", { href, rel: "noopener noreferrer" }, label));
+    let text = label;
+    if (k === "email") { text = href.replace(/^mailto:/, ""); if (!href.startsWith("mailto:")) href = `mailto:${href}`; }
+    links.append(el("a", { href, rel: "noopener noreferrer" }, text));
   }
   if (data.generated) $("#updated").textContent = `Last refreshed ${fmtDate(data.generated)}.`;
 }
