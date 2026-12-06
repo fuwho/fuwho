@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T14:28:05.310Z",
+  "generated": "2026-12-06T14:30:09.720Z",
   "profile": {
     "login": "fuwho",
     "name": "Sultan",
@@ -11,8 +11,7 @@
     ],
     "links": {
       "github": "https://github.com/fuwho",
-      "linkedin": "",
-      "email": ""
+      "email": "fuwho@proton.me"
     },
     "followers": 1,
     "publicRepos": 3
@@ -1966,11 +1965,11 @@
       },
       {
         "date": "2026-12-06",
-        "count": 19,
+        "count": 21,
         "level": 4
       }
     ],
-    "total": 67,
+    "total": 69,
     "activeDays": 11,
     "longest": 2,
     "current": 2
