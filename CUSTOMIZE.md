@@ -1,10 +1,10 @@
 # Changing the site and the profile
 
-Everything you'd want to change is in **`profile.config.json`**. Edit it on GitHub (the pencil icon), commit, and within a couple of minutes the site at <https://fuwho.github.io/fuwho/> and the project list in the profile README rebuild themselves.
+Everything you'd want to change is in **`profile.config.json`**. Edit it on GitHub (the pencil icon), commit, and within a couple of minutes the site at <https://fuwho.github.io/fuwho/> and every image on your profile (header, project cards, skills, activity) redraw themselves.
 
 ## Adding a project
 
-Make the repository public. That's it: the next daily run (or the next change to the config) adds it as a new star and a new line in the README, using the repository's description and website field.
+Make the repository public. That's it: the next daily run (or the next change to the config) adds it as a new star on the site, a new card on your profile and a new label in the header, using the repository's description and website field.
 
 To write about it properly, add an entry under `projects`, keyed by the repository name exactly as it appears on GitHub:
 
@@ -28,7 +28,7 @@ To write about it properly, add an entry under `projects`, keyed by the reposito
 - `short`: optional, a shorter label for the chart.
 - `notes`: shown when someone opens the star.
 
-When Raqib or Sikkah go public, nothing else is needed: the real repository replaces the "coming soon" entry automatically. You can then move their text from `upcoming` to `projects`.
+Only public repositories appear. An entry in `projects` for a repository that isn't public yet is simply skipped until it is.
 
 ## Hiding a repository
 
@@ -40,7 +40,7 @@ Add its name to `hide`.
 
 ## Skills and links
 
-`skills` is a list of groups, each with a list of items. `links` takes `github`, `linkedin` and `email`; leave one empty to hide it.
+`skills` is a list of groups, each with a list of items. `links` takes `github`, `linkedin` and `email`; leave one out to hide it. The email in the README's last line is written by hand, so change it there too.
 
 ## Running the refresh by hand
 
@@ -52,7 +52,8 @@ Actions → **site data** → **Run workflow**.
 |---|---|
 | `profile.config.json` | Everything you edit |
 | `docs/` | The website (served by GitHub Pages) |
-| `scripts/build-site-data.mjs` | Reads your repositories and writes `docs/data/profile.json` and the README list |
-| `.github/workflows/site-data.yml` | Runs that script every day |
+| `scripts/build-site-data.mjs` | Reads your repositories and writes `docs/data/profile.json` and the README cards |
+| `scripts/readme_art.py` | Draws the header, cards, skills and activity images from that data |
+| `.github/workflows/site-data.yml` | Runs both scripts every day |
 | `.github/workflows/flag-check.yml` | Checks flags for the lost star |
-| `assets/` | The profile header images |
+| `assets/` | The generated profile images. Don't edit them by hand; they are redrawn every night |

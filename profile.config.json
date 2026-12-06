@@ -9,8 +9,7 @@
   ],
   "links": {
     "github": "https://github.com/fuwho",
-    "linkedin": "",
-    "email": ""
+    "email": "fuwho@proton.me"
   },
   "target": {
     "title": "eJPT",
@@ -20,7 +19,10 @@
       "Six hours a day, with a timed mock exam before the real one."
     ]
   },
-  "hide": ["fuwho"],
+  "hide": [
+    "fuwho",
+    "CS330-Matrix-Parallelism"
+  ],
   "projects": {
     "zeroport": {
       "title": "ZeroPort",
@@ -33,6 +35,16 @@
       ],
       "liveLabel": "Live explainer"
     },
+    "raqib": {
+      "title": "Raqib",
+      "arabic": "رقيب",
+      "order": 2,
+      "tagline": "A web vulnerability scanner that maps each finding to the OWASP Top 10:2025, scores it with CVSS v4.0 and writes out the exact fix.",
+      "notes": [
+        "Refuses to run without an authorisation check, stays on one domain and rate-limits itself, because a scanner that can be pointed anywhere is a liability.",
+        "Python, Flask and pytest, with a deliberately vulnerable demo target to practise on."
+      ]
+    },
     "thuraya": {
       "title": "Thuraya",
       "arabic": "ثُرَيّا",
@@ -44,39 +56,17 @@
       ],
       "liveLabel": "Live demo"
     },
-    "CS330-Matrix-Parallelism": {
-      "title": "CS330 Matrix Parallelism",
-      "short": "CS330",
-      "order": 5,
-      "tagline": "Matrix computation split across threads in C, for an operating systems course."
-    }
-  },
-  "upcoming": [
-    {
-      "id": "raqib",
-      "title": "Raqib",
-      "arabic": "رقيب",
-      "order": 2,
-      "tagline": "A web vulnerability scanner that maps each finding to the OWASP Top 10:2025, scores it with CVSS v4.0 and writes out the exact fix.",
-      "notes": [
-        "Refuses to run without an authorisation check, stays on one domain and rate-limits itself, because a scanner that can be pointed anywhere is a liability.",
-        "Python, Flask and pytest, with a deliberately vulnerable demo target to practise on."
-      ],
-      "stack": ["Python", "Flask", "pytest"]
-    },
-    {
-      "id": "sikkah",
+    "sikkah": {
       "title": "Sikkah",
       "arabic": "سكّة",
       "order": 4,
       "tagline": "Saudi computing careers drawn as a metro map: 8 lines, 44 skills as stations, and a hand-checked course at every stop.",
       "notes": [
-        "Node, Express and MySQL, with 92 tests.",
+        "Node, Express and MySQL, with an automated test suite.",
         "Quiz scoring happens on the server, so the weights never reach the browser."
-      ],
-      "stack": ["JavaScript", "Express", "MySQL"]
+      ]
     }
-  ],
+  },
   "skills": [
     {
       "group": "Security",
