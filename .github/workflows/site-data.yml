@@ -1,7 +1,8 @@
 name: site data
 
-# Rebuilds docs/data/profile.json (the website) and the project list in
-# README.md from your public repositories and profile.config.json.
+# Rebuilds docs/data/profile.json (the website), the project cards in
+# README.md and every image on the profile from your public repositories
+# and profile.config.json.
 # Runs every day, whenever the config or the script changes, and on demand.
 
 on:
@@ -13,6 +14,7 @@ on:
     paths:
       - profile.config.json
       - scripts/build-site-data.mjs
+      - scripts/readme_art.py
       - .github/workflows/site-data.yml
 
 permissions:
@@ -33,16 +35,25 @@ jobs:
         with:
           node-version: 22
 
-      - name: Build site data and README project list
+      - name: Build site data and README project cards
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/build-site-data.mjs
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Draw the profile images
+        run: |
+          pip install --quiet fonttools brotli uharfbuzz
+          python scripts/readme_art.py
 
       - name: Commit if anything changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/profile.json README.md
+          git add docs/data/profile.json README.md assets
           if ! git diff --cached --quiet; then
             git commit -m "Refresh site data"
             git pull --rebase
