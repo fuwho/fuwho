@@ -10,13 +10,11 @@ I'm working through INE's Penetration Testing Student path toward the eJPT. Most
 There's an interactive version of this page at **[fuwho.github.io/fuwho](https://fuwho.github.io/fuwho/)**, where each project is a star on a chart you can explore with the keyboard. The list below and the site both update themselves every day from my repositories.
 
 <!-- projects:start -->
-**[ZeroPort](https://github.com/fuwho/zeroport)**: A private network with no listening port on the internet, so there is nothing to scan or flood. [Live explainer](https://zeroport.vercel.app).
-
-**Raqib** (رقيب): A web vulnerability scanner that maps each finding to the OWASP Top 10:2025, scores it with CVSS v4.0 and writes out the exact fix. Repository coming soon.
-
-**[Thuraya](https://github.com/fuwho/thuraya)** (ثُرَيّا): A financial-intelligence dashboard that turns markets, currencies and regulation into board-ready insight. [Live demo](https://thuraya-omega.vercel.app).
-
-**Sikkah** (سكّة): Saudi computing careers drawn as a metro map: 8 lines, 44 skills as stations, and a hand-checked course at every stop. Repository coming soon.
+<p>
+<a href="https://github.com/fuwho/zeroport"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/zeroport-dark.svg"><img src="./assets/cards/zeroport-light.svg" width="49%" alt="ZeroPort: A private network with no listening port on the internet, so there is nothing to scan or flood."></picture></a>
+<a href="https://github.com/fuwho/thuraya"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/thuraya-dark.svg"><img src="./assets/cards/thuraya-light.svg" width="49%" alt="Thuraya: A financial-intelligence dashboard that turns markets, currencies and regulation into board-ready insight."></picture></a>
+</p>
+<p><sub>Running versions you can try: <a href="https://zeroport.vercel.app">ZeroPort</a> and <a href="https://thuraya-omega.vercel.app">Thuraya</a>.</sub></p>
 <!-- projects:end -->
 
 ### The lost star

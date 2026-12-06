@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T11:50:02.574Z",
+  "generated": "2026-12-06T14:26:38.438Z",
   "profile": {
     "login": "fuwho",
     "name": "Sultan",
@@ -111,30 +111,6 @@
       "order": 1
     },
     {
-      "id": "raqib",
-      "title": "Raqib",
-      "short": "",
-      "arabic": "رقيب",
-      "tagline": "A web vulnerability scanner that maps each finding to the OWASP Top 10:2025, scores it with CVSS v4.0 and writes out the exact fix.",
-      "notes": [
-        "Refuses to run without an authorisation check, stays on one domain and rate-limits itself, because a scanner that can be pointed anywhere is a liability.",
-        "Python, Flask and pytest, with a deliberately vulnerable demo target to practise on."
-      ],
-      "status": "soon",
-      "url": "",
-      "live": "",
-      "liveLabel": "",
-      "topics": [],
-      "languages": {
-        "Python": 1,
-        "Flask": 1,
-        "pytest": 1
-      },
-      "stars": 0,
-      "updated": "",
-      "order": 2
-    },
-    {
       "id": "thuraya",
       "title": "Thuraya",
       "short": "",
@@ -164,30 +140,6 @@
       "stars": 0,
       "updated": "2026-07-17T07:57:17Z",
       "order": 3
-    },
-    {
-      "id": "sikkah",
-      "title": "Sikkah",
-      "short": "",
-      "arabic": "سكّة",
-      "tagline": "Saudi computing careers drawn as a metro map: 8 lines, 44 skills as stations, and a hand-checked course at every stop.",
-      "notes": [
-        "Node, Express and MySQL, with 92 tests.",
-        "Quiz scoring happens on the server, so the weights never reach the browser."
-      ],
-      "status": "soon",
-      "url": "",
-      "live": "",
-      "liveLabel": "",
-      "topics": [],
-      "languages": {
-        "JavaScript": 1,
-        "Express": 1,
-        "MySQL": 1
-      },
-      "stars": 0,
-      "updated": "",
-      "order": 4
     }
   ],
   "activity": {
@@ -2014,11 +1966,11 @@
       },
       {
         "date": "2026-12-06",
-        "count": 14,
+        "count": 15,
         "level": 4
       }
     ],
-    "total": 62,
+    "total": 63,
     "activeDays": 11,
     "longest": 2,
     "current": 2
