@@ -1,4 +1,4 @@
-// Builds docs/data/profile.json for the site and the project list in README.md.
+// Builds docs/data/profile.json for the site and the project cards in README.md.
 // Runs in GitHub Actions (see .github/workflows/site-data.yml). No dependencies.
 //
 //   node scripts/build-site-data.mjs
@@ -60,26 +60,6 @@ for (const r of repos) {
   });
 }
 
-for (const u of cfg.upcoming || []) {
-  if (projects.some((p) => p.id.toLowerCase() === (u.id || "").toLowerCase())) continue; // published now
-  projects.push({
-    id: u.id,
-    title: u.title,
-    short: u.short || "",
-    arabic: u.arabic || "",
-    tagline: u.tagline || "",
-    notes: u.notes || [],
-    status: "soon",
-    url: "",
-    live: "",
-    liveLabel: "",
-    topics: [],
-    languages: Object.fromEntries((u.stack || []).map((s) => [s, 1])),
-    stars: 0,
-    updated: "",
-    order: Number.isFinite(u.order) ? u.order : 1000,
-  });
-}
 
 projects.sort((a, b) => a.order - b.order || (b.updated || "").localeCompare(a.updated || ""));
 
@@ -166,21 +146,27 @@ const data = {
 await fs.mkdir(new URL("docs/data/", ROOT), { recursive: true });
 await fs.writeFile(new URL("docs/data/profile.json", ROOT), JSON.stringify(data, null, 2) + "\n");
 
-// ---------- README project list ----------
+// ---------- README project cards ----------
+// Each project becomes a card image (drawn by scripts/readme_art.py) that links
+// to its repository. Cards go two to a row.
 const readmeUrl = new URL("README.md", ROOT);
 let readme = await fs.readFile(readmeUrl, "utf8");
 const start = "<!-- projects:start -->";
 const end = "<!-- projects:end -->";
+const attr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const slug = (id) => id.replace(/[^A-Za-z0-9_.-]/g, "-");
 if (readme.includes(start) && readme.includes(end)) {
-  const lines = projects.map((p) => {
-    const name = p.url ? `**[${p.title}](${p.url})**` : `**${p.title}**`;
-    const arabic = p.arabic ? ` (${p.arabic})` : "";
-    const live = p.live ? ` [${p.liveLabel}](${p.live}).` : "";
-    const soon = p.status === "soon" ? " Repository coming soon." : "";
-    const tagline = p.tagline ? `: ${p.tagline}` : "";
-    return `${name}${arabic}${tagline}${live}${soon}`;
-  });
-  const block = `${start}\n${lines.join("\n\n")}\n${end}`;
+  const shown = projects.filter((p) => p.url);
+  const cards = shown.map((p) =>
+    `<a href="${attr(p.url)}"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/${slug(p.id)}-dark.svg">` +
+    `<img src="./assets/cards/${slug(p.id)}-light.svg" width="49%" alt="${attr(`${p.title}: ${p.tagline}`)}"></picture></a>`);
+  const rows = [];
+  for (let i = 0; i < cards.length; i += 2) rows.push(`<p>\n${cards.slice(i, i + 2).join("\n")}\n</p>`);
+  const live = shown.filter((p) => p.live).map((p) => `<a href="${attr(p.live)}">${attr(p.title)}</a>`);
+  const liveLine = live.length
+    ? `\n<p><sub>Running versions you can try: ${live.length > 1 ? live.slice(0, -1).join(", ") + " and " + live.at(-1) : live[0]}.</sub></p>`
+    : "";
+  const block = `${start}\n${rows.join("\n")}${liveLine}\n${end}`;
   readme = readme.slice(0, readme.indexOf(start)) + block + readme.slice(readme.indexOf(end) + end.length);
   await fs.writeFile(readmeUrl, readme);
 }
