@@ -30,6 +30,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # the latest commit, not the one that triggered the run
 
       - uses: actions/setup-node@v4
         with:
@@ -56,6 +58,6 @@ jobs:
           git add docs/data/profile.json README.md assets
           if ! git diff --cached --quiet; then
             git commit -m "Refresh site data"
-            git pull --rebase
+            git pull --rebase -X theirs
             git push
           fi
