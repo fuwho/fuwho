@@ -1,7 +1,4 @@
-<a href="https://fuwho.github.io/fuwho/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
-  <img alt="Sultan. Cybersecurity student. I test web applications with permission, and build networks that leave scanners nothing to find." src="./assets/header-light.svg" width="100%">
-</picture></a>
+<a href="https://fuwho.github.io/fuwho/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg"><img alt="Sultan. Cybersecurity student. I test web applications with permission, and build networks that leave scanners nothing to find." src="./assets/header-light.svg" width="100%"></picture></a>
 
 I'm working through INE's Penetration Testing Student path toward the eJPT. Most of what I build sits on one side of that line or the other: tools that find weaknesses in web apps, and systems designed so there's nothing to find.
 
